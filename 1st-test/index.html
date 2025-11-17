@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap" rel="stylesheet"><link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Oswald:wght@200..700&family=Source+Sans+3:ital,wght@0,200..900;1,200..900&display=swap" rel="stylesheet">
+    
+    <title>WE ARE CRISP</title>
+    <style>
+        :root{
+            --primary-color: #111928;
+            --secondary-color: #FFFFFF;
+            --quatenary-color: #111928;
+            --border-color: #D1D5DB;
+            --border-color--active: #6B7280;
+            --button-active: #1346B7;
+            --button-disabled: #1A56DB;
+            --border-radius--base: 8px;
+            --warning-color: #F04438;
+            --success-color: #00AA4A;
+            --font-size--base: 14px;
+            --font-weight--thin: 100;
+            --font-weight--medium: 500;
+            --font-weight--bold: 700;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            color: var(--primary-color);
+            font-family: "Inter", sans-serif;
+            font-optical-sizing: auto;
+            font-weight: var(--font-weight--medium);
+            font-style: normal;
+        }
+
+        body{
+            width: 100%;
+            height: 100vh;
+            background-color: #f5f5f5;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: var(--font-size--base);
+        }
+
+        .section-container{
+            width: 100%;
+            max-width: 449px;
+            height: auto;
+            margin: auto;
+            background-color: var(--secondary-color);
+            border-radius: var(--border-radius--base);
+        }
+
+        #signupForm {
+            width: 100%;
+            padding: calc(var(--border-radius--base)*4) calc(var(--border-radius--base) * 3 + 4px);
+        }
+
+        #signupForm .signup_notify-success{
+            color: var(--success-color);
+            font-weight: 200;
+            display: none;
+        }
+
+        #signupForm .signup_notify-failed{
+            color: var(--warning-color);
+            font-weight: 200;
+            display: none;
+        }
+
+        #signupForm .signup-form__input-container{
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: start;
+            width: 100%;
+            gap: var(--border-radius--base);
+        }
+
+        #signupForm .signup-form__email .signup-form__input-container input{
+            box-sizing: border-box;
+            width: 100%;
+            padding: 12px 16px;
+            border-radius: var(--border-radius--base);
+            border: 1px solid var(--border-color);
+            color: var(--quatenary-color);
+            position: relative;
+            font-weight: 400;
+            z-index: 2;
+        }
+        
+        #signupForm .signup-form__email .signup-form__input-container input:hover{
+            border: 1px solid var(--border-color--active);
+        }
+
+        #signupForm .signup-form__email .signup-form__input-container input:focus-visible{
+            outline: none;
+            border: 1px solid var(--button-active);
+            box-shadow: #60a5fa85 0px 1px 4px, #60a5fa85 0px 0px 0px 3px;
+        }
+
+        #signupForm .signup-form__email .signup-form__input-container input::placeholder{
+            color: var(--quatenary-color);
+            font-weight: var(--font-weight--thin);
+        }
+
+        #signupForm .signup-form__email .signup-form__input-container input:-webkit-autofill,
+        #signupForm .signup-form__email .signup-form__input-container input:-webkit-autofill:hover, 
+        #signupForm .signup-form__email .signup-form__input-container input:-webkit-autofill:focus, 
+        #signupForm .signup-form__email .signup-form__input-container input:-webkit-autofill:active{
+            -webkit-box-shadow: 0 0 0 30px var(--secondary-color) inset;
+        }
+
+        #signupForm .signup-form__email .signup-form__input-container input:-webkit-autofill{
+            -webkit-text-fill-color: var(--quatenary-color);
+        }
+
+        #signupForm .signup-form__email{
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: start;
+            gap: calc(var(--border-radius--base)*3);
+        }
+
+        #signupForm .signup-button{
+            width: 100%;
+            padding: 10px 20px;
+            color: var(--secondary-color);
+            border-radius: var(--border-radius--base);
+            border: none;
+            background-color: var(--button-disabled);
+        }
+
+        #signupForm .signup-button:hover{
+            background-color: var(--button-active);
+        }
+        
+        #signupForm .signup-button:disabled{
+            background-color: var(--button-disabled);
+            cursor: not-allowed;
+        }
+    </style>
+</head>
+<body>
+    <section class="section-container">
+        <form id="signupForm">
+            <div class="signup-form__email">
+                <div class="signup-form__input-container">
+                    <label for="email">Email</label>
+                    <input
+                    id="emailInputElement"
+                    type="email"
+                    placeholder="Enter your email address"
+                    name="email"
+                    />
+                    <p class="signup_notify-failed">This email address already exists in our records.</p>
+                </div>
+            <button type="submit" id="signupButton" class="signup-button" disabled>Sign up</button>
+            <p class="signup_notify-success">Thank you! You have been added to our records.</p>
+        </form>
+    </section>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const signupForm = document.getElementById("signupForm");
+            const inputEmail = document.getElementById("emailInputElement");
+            const signupSubmitButton = document.getElementById("signupButton");
+            const successMessage = document.getElementsByClassName("signup_notify-success")[0];
+            const errorMessage = document.getElementsByClassName("signup_notify-failed")[0];
+        
+            inputEmail.addEventListener("input", () => {
+                const emailInputValue = inputEmail.value.trim();
+                if (emailInputValue !== "") {
+                    signupSubmitButton.disabled = false;
+                } else {
+                    signupSubmitButton.disabled = true;
+                }
+            });
+        
+            signupForm.addEventListener("submit", (e) => {
+                e.preventDefault();
+                const emailInputValue = inputEmail.value.trim();
+        
+                if (emailInputValue === "harry@potter.com" || (emailInputValue.match(/@/g) || []).length > 1) {
+                    errorMessage.style.display = "block";
+                    inputEmail.style.border = "1px solid #F04438";
+                    setTimeout(() => {
+                        errorMessage.style.display = "none"; 
+                        signupForm.reset(); 
+                    }, 2500);
+                    return;
+                }
+        
+                successMessage.style.display = "block";
+                setTimeout(() => {
+                    successMessage.style.display = "none"; 
+                    signupForm.reset();
+                }, 2500);
+            });
+        });
+    </script>
+</body>
+</html>
